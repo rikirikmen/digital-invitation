@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login — Wedding Invitation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f1117;
+            --bg-card: #1a1d27;
+            --bg-input: #252836;
+            --border: #2e3348;
+            --border-focus: #C9A96E;
+            --text: #e4e4e7;
+            --text-muted: #8b8fa3;
+            --text-heading: #f4f4f5;
+            --primary: #5B7B5E;
+            --primary-light: #7FA882;
+            --gold: #C9A96E;
+            --gold-light: #DFC89A;
+            --red: #ef4444;
+            --red-bg: rgba(239, 68, 68, 0.12);
+            --font: 'Montserrat', sans-serif;
+            --font-serif: 'Cormorant Garamond', serif;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .login-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .login-title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: var(--font);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-family: var(--font);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .btn--primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn--primary:hover {
+            background: var(--primary-light);
+        }
+
+        .btn--gold {
+            background: var(--gold);
+            color: #1a1d27;
+        }
+
+        .btn--gold:hover {
+            background: var(--gold-light);
+        }
+
+        .error-message {
+            background: var(--red-bg);
+            color: var(--red);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .error-message.visible {
+            display: flex;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .back-link a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .back-link a:hover {
+            color: var(--gold);
+        }
+
+        .setup-hint {
+            background: rgba(201, 169, 110, 0.08);
+            border: 1px solid rgba(201, 169, 110, 0.2);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 24px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .setup-hint strong {
+            color: var(--gold);
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 28px 24px;
+            }
+
+            .login-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-icon">💒</div>
+                <h1 class="login-title">Admin Login</h1>
+                <p class="login-subtitle">Sign in to manage your wedding invitation</p>
+            </div>
+
+            <div class="error-message" id="errorMessage">
+                <span>⚠️</span>
+                <span id="errorText">Invalid credentials. Please try again.</span>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="username">Username</label>
+                    <input type="text" class="form-input" id="username" placeholder="Enter your username" required
+                        autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" class="form-input" id="password" placeholder="Enter your password" required
+                        autocomplete="current-password">
+                </div>
+
+                <button type="submit" class="btn btn--gold">
+                    <span>🔐</span>
+                    Sign In
+                </button>
+            </form>
+
+            <div class="back-link">
+                <a href="index.html">← Back to Invitation</a>
+            </div>
+
+            <div class="setup-hint">
+                <strong>First time setup?</strong><br>
+                Default credentials: <strong>admin</strong> / <strong>admin123</strong><br>
+                Please change the password after first login in Settings.
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { signIn, getCurrentUser, isAuthenticated } from './js/supabase.js';
+
+        const loginForm = document.getElementById('loginForm');
+        const errorMessage = document.getElementById('errorMessage');
+        const errorText = document.getElementById('errorText');
+        const submitBtn = document.querySelector('button[type="submit"]');
+
+        // Check if already logged in
+        (async () => {
+            const authenticated = await isAuthenticated();
+            if (authenticated) {
+                window.location.href = 'admin.html';
+                return;
+            }
+        })();
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Clear previous errors
+            errorMessage.classList.remove('visible');
+
+            const email = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>⏳</span> Signing in...';
+
+            try {
+                // Sign in with Supabase
+                await signIn(email, password);
+
+                // Redirect to admin setup flow
+                window.location.href = 'admin.html';
+            } catch (error) {
+                // Show error message
+                errorText.textContent = error.message || 'Failed to sign in. Please try again.';
+                errorMessage.classList.add('visible');
+
+                // Shake animation
+                loginForm.style.animation = 'shake 0.5s ease';
+                setTimeout(() => {
+                    loginForm.style.animation = '';
+                }, 500);
+            } finally {
+                // Reset button state
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<span>🔐</span> Sign In';
+            }
+        });
+
+        // Add shake animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+
+</html>

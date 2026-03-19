@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Wedding Invitation SaaS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f1117;
+            --bg-card: #1a1d27;
+            --bg-input: #252836;
+            --border: #2e3348;
+            --border-focus: #C9A96E;
+            --text: #e4e4e7;
+            --text-muted: #8b8fa3;
+            --text-heading: #f4f4f5;
+            --primary: #5B7B5E;
+            --primary-light: #7FA882;
+            --gold: #C9A96E;
+            --gold-light: #DFC89A;
+            --red: #ef4444;
+            --red-bg: rgba(239, 68, 68, 0.12);
+            --green: #22c55e;
+            --green-bg: rgba(34, 197, 94, 0.12);
+            --font: 'Montserrat', sans-serif;
+            --font-serif: 'Cormorant Garamond', serif;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* --- Header --- */
+        .header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header__left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header__logo {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            color: var(--gold);
+        }
+
+        .header__subtitle {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .header__actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: var(--bg-input);
+            border-radius: 8px;
+        }
+
+        .user-info__avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .user-info__name {
+            font-weight: 500;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-family: var(--font);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn--primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn--primary:hover {
+            background: var(--primary-light);
+        }
+
+        .btn--gold {
+            background: var(--gold);
+            color: #1a1d27;
+        }
+
+        .btn--gold:hover {
+            background: var(--gold-light);
+        }
+
+        .btn--outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn--outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .btn--danger {
+            background: var(--red-bg);
+            color: var(--red);
+        }
+
+        .btn--danger:hover {
+            background: var(--red);
+            color: #fff;
+        }
+
+        /* --- Layout --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        /* --- Stats Cards --- */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .stat-card__icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .stat-card__icon--blue {
+            background: rgba(59, 130, 246, 0.12);
+            color: #3b82f6;
+        }
+
+        .stat-card__icon--green {
+            background: var(--green-bg);
+            color: var(--green);
+        }
+
+        .stat-card__icon--gold {
+            background: rgba(201, 169, 110, 0.12);
+            color: var(--gold);
+        }
+
+        .stat-card__value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            line-height: 1;
+        }
+
+        .stat-card__label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        /* --- Invitations List --- */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .section-header__title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-heading);
+        }
+
+        .section-header__actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .invitations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .invitation-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .invitation-card:hover {
+            border-color: var(--gold);
+            box-shadow: var(--shadow);
+        }
+
+        .invitation-card__preview {
+            height: 160px;
+            background: linear-gradient(135deg, var(--bg-input) 0%, var(--bg-card) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .invitation-card__preview-icon {
+            font-size: 3rem;
+            opacity: 0.3;
+        }
+
+        .invitation-card__content {
+            padding: 20px;
+        }
+
+        .invitation-card__title {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .invitation-card__couple {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .invitation-card__status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge--published {
+            background: var(--green-bg);
+            color: var(--green);
+        }
+
+        .badge--draft {
+            background: var(--gold);
+            color: #1a1d27;
+        }
+
+        .invitation-card__stats {
+            display: flex;
+            gap: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .invitation-card__stat {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .invitation-card__stat-value {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .invitation-card__actions {
+            display: flex;
+            gap: 8px;
+            padding-top: 16px;
+        }
+
+        .invitation-card__actions--full {
+            width: 100%;
+        }
+
+        /* --- Empty State --- */
+        .empty-state {
+            text-align: center;
+            padding: 80px 40px;
+            color: var(--text-muted);
+        }
+
+        .empty-state__icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-state__text {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .empty-state__subtext {
+            font-size: 0.9rem;
+        }
+
+        /* --- Loading --- */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 80px 40px;
+        }
+
+        .loading.visible {
+            display: block;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--gold);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* --- Toast --- */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 12px 20px;
+            border-radius: var(--radius);
+            font-size: 0.85rem;
+            box-shadow: var(--shadow);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .toast.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .invitations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .invitation-card__actions {
+                flex-direction: column;
+            }
+
+            .invitation-card__actions--full {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header__left">
+            <div class="header__logo">💒</div>
+            <div>
+                <div class="header__subtitle">Wedding Invitation SaaS</div>
+            </div>
+        </div>
+        <div class="header__actions">
+            <div class="user-info" id="userInfo" style="display: none;">
+                <div class="user-info__avatar" id="userAvatar">👤</div>
+                <div class="user-info__name" id="userName">User</div>
+            </div>
+            <button class="btn btn--outline" id="viewInvitationBtn" style="display: none;">
+                👁 View Invitation
+            </button>
+            <button class="btn btn--danger" id="logoutBtn">
+                🚪 Logout
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Stats -->
+        <section class="stats" id="stats">
+            <div class="stat-card">
+                <div class="stat-card__icon stat-card__icon--blue">📋</div>
+                <div>
+                    <div class="stat-card__value" id="statInvitations">0</div>
+                    <div class="stat-card__label">Invitations</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card__icon stat-card__icon--green">✓</div>
+                <div>
+                    <div class="stat-card__value" id="statPublished">0</div>
+                    <div class="stat-card__label">Published</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card__icon stat-card__icon--gold">👥</div>
+                <div>
+                    <div class="stat-card__value" id="statGuests">0</div>
+                    <div class="stat-card__label">Total Guests</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card__icon stat-card__icon--gold">📊</div>
+                <div>
+                    <div class="stat-card__value" id="statRsvps">0</div>
+                    <div class="stat-card__label">RSVPs</div>
+                </div>
+        </section>
+
+        <!-- Invitations List -->
+        <section>
+            <div class="section-header">
+                <h2 class="section-header__title">My Invitations</h2>
+                <div class="section-header__actions">
+                    <button class="btn btn--gold" id="createInvitationBtn">
+                        <span>✨</span>
+                        Open Invitation Setup
+                    </button>
+                </div>
+            </div>
+
+            <div class="invitations-grid" id="invitationsGrid">
+                <!-- Invitation cards will be rendered here -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <div class="empty-state__icon">💒</div>
+                <h3 class="empty-state__text">No invitations yet</h3>
+                <p class="empty-state__subtext">Use admin to set up your invitation with the default current design</p>
+            </div>
+
+            <!-- Loading -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <span>Loading your invitations...</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script type="module">
+        import { getInvitations, getCurrentUser, signOut, getGuests, getRsvpResponses } from './js/supabase.js';
+
+        // DOM Elements
+        const userInfo = document.getElementById('userInfo');
+        const userAvatar = document.getElementById('userAvatar');
+        const userName = document.getElementById('userName');
+        const viewInvitationBtn = document.getElementById('viewInvitationBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const statInvitations = document.getElementById('statInvitations');
+        const statPublished = document.getElementById('statPublished');
+        const statGuests = document.getElementById('statGuests');
+        const statRsvps = document.getElementById('statRsvps');
+        const invitationsGrid = document.getElementById('invitationsGrid');
+        const emptyState = document.getElementById('emptyState');
+        const loading = document.getElementById('loading');
+        const createInvitationBtn = document.getElementById('createInvitationBtn');
+        const toast = document.getElementById('toast');
+
+        // Show toast message
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('visible');
+            setTimeout(() => toast.classList.remove('visible'), 3000);
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric'
+            });
+        }
+
+        // Render invitation card
+        function renderInvitationCard(invitation) {
+            const card = document.createElement('div');
+            card.className = 'invitation-card';
+            card.dataset.id = invitation.id;
+
+            const isPublished = invitation.is_published;
+            const statusBadge = isPublished 
+                ? '<span class="badge badge--published">Published</span>'
+                : '<span class="badge badge--draft">Draft</span>';
+
+            card.innerHTML = `
+                <div class="invitation-card__preview">
+                    <span class="invitation-card__preview-icon">💒</span>
+                </div>
+                <div class="invitation-card__content">
+                    <h3 class="invitation-card__title">${invitation.wedding_title || 'My Wedding'}</h3>
+                    <p class="invitation-card__couple">
+                        ${invitation.groom_short_name || 'Groom'} & ${invitation.bride_short_name || 'Bride'}
+                    </p>
+                    <div class="invitation-card__status">
+                        ${statusBadge}
+                        <span>•</span>
+                        <span>${formatDate(invitation.wedding_date)}</span>
+                    </div>
+                    <div class="invitation-card__stats">
+                        <div class="invitation-card__stat">
+                            <span>👥</span>
+                            <span class="invitation-card__stat-value">${invitation.guest_count || 0}</span>
+                            <span>guests</span>
+                        </div>
+                        <div class="invitation-card__stat">
+                            <span>✓</span>
+                            <span class="invitation-card__stat-value">${invitation.rsvp_count || 0}</span>
+                            <span>RSVPs</span>
+                        </div>
+                    </div>
+                    <div class="invitation-card__actions">
+                        <button class="btn btn--outline" data-action="edit">✏️ Edit</button>
+                        <button class="btn btn--primary" data-action="view">👁 View</button>
+                        <button class="btn btn--danger" data-action="delete">🗑 Delete</button>
+                    </div>
+                </div>
+            `;
+
+            // Add click handlers
+            card.addEventListener('click', (e) => {
+                const action = e.target.closest('[data-action]')?.dataset.action;
+                if (!action) return;
+
+                if (action === 'view') {
+                    window.open(`/invitation.html?id=${invitation.id}`, '_blank');
+                } else if (action === 'edit') {
+                    window.location.href = `/invitation.html?id=${invitation.id}`;
+                } else if (action === 'delete') {
+                    deleteInvitation(invitation.id);
+                }
+            });
+
+            return card;
+        }
+
+        // Delete invitation
+        async function deleteInvitation(id) {
+            if (!confirm('Are you sure you want to delete this invitation? This action cannot be undone.')) {
+                return;
+            }
+
+            try {
+                // Delete invitation (cascade will delete guests, RSVPs, etc.)
+                const { error } = await supabase
+                    .from('invitations')
+                    .delete()
+                    .eq('id', id);
+
+                if (error) {
+                    throw error;
+                }
+
+                showToast('Invitation deleted successfully');
+                await loadInvitations();
+            } catch (error) {
+                showToast('Failed to delete invitation: ' + error.message);
+            }
+        }
+
+        // Load invitations
+        async function loadInvitations() {
+            loading.classList.add('visible');
+            emptyState.style.display = 'none';
+            invitationsGrid.innerHTML = '';
+
+            try {
+                const invitations = await getInvitations();
+                
+                // Calculate stats
+                const total = invitations.length;
+                const published = invitations.filter(inv => inv.is_published).length;
+                let totalGuests = 0;
+                let totalRsvps = 0;
+
+                // Load guest counts for each invitation
+                for (const invitation of invitations) {
+                    try {
+                        const guests = await getGuests(invitation.id);
+                        const rsvps = await getRsvpResponses(invitation.id);
+                        
+                        invitation.guest_count = guests.length;
+                        invitation.rsvp_count = rsvps.length;
+                        
+                        totalGuests += guests.length;
+                        totalRsvps += rsvps.length;
+                    } catch (e) {
+                        console.error('Error loading stats for invitation:', invitation.id, e);
+                    }
+                }
+
+                // Update stats
+                statInvitations.textContent = total;
+                statPublished.textContent = published;
+                statGuests.textContent = totalGuests;
+                statRsvps.textContent = totalRsvps;
+
+                // Render invitations
+                if (invitations.length === 0) {
+                    emptyState.style.display = 'block';
+                } else {
+                    invitations.forEach(invitation => {
+                        const card = renderInvitationCard(invitation);
+                        invitationsGrid.appendChild(card);
+                    });
+                }
+
+                loading.classList.remove('visible');
+            } catch (error) {
+                console.error('Error loading invitations:', error);
+                loading.classList.remove('visible');
+                emptyState.style.display = 'block';
+                emptyState.querySelector('.empty-state__text').textContent = 'Failed to load invitations';
+            }
+        }
+
+        // Load user info
+        async function loadUserInfo() {
+            try {
+                const user = await getCurrentUser();
+                
+                if (user) {
+                    userInfo.style.display = 'flex';
+                    userName.textContent = user.user_metadata?.full_name || user.email?.split('@')[0] || 'User';
+                    
+                    // Check if user has any published invitations
+                    const invitations = await getInvitations();
+                    const published = invitations.filter(inv => inv.is_published);
+                    
+                    if (published.length > 0) {
+                        viewInvitationBtn.style.display = 'inline-flex';
+                        viewInvitationBtn.href = `/invitation.html?id=${published[0].id}`;
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading user info:', error);
+            }
+        }
+
+        // Event listeners
+        createInvitationBtn.addEventListener('click', () => {
+            window.location.href = 'admin.html';
+        });
+
+        logoutBtn.addEventListener('click', async () => {
+            await signOut();
+        });
+
+        // Initialize
+        (async () => {
+            await loadUserInfo();
+            await loadInvitations();
+        })();
+    </script>
+</body>
+
+</html>

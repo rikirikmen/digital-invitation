@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+package-lock.json
+bun.lock
+bun.lockb
+
+# Build outputs
+dist/
+build/
+
+# Template directories with their own dependencies
+src/pages/Templates/instawedding_invite___lovable/node_modules/
+src/pages/Templates/pixel-vows-game-main/node_modules/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Cache
+.cache/
+.eslintcache

@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — Wedding Invitation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f1117;
+            --bg-card: #1a1d27;
+            --bg-card-strong: #22262f;
+            --bg-input: #252836;
+            --border: #2e3348;
+            --border-focus: #c9a96e;
+            --text: #e4e4e7;
+            --text-muted: #8b8fa3;
+            --text-heading: #f4f4f5;
+            --primary: #5b7b5e;
+            --primary-light: #7fa882;
+            --gold: #c9a96e;
+            --gold-light: #dfc89a;
+            --green: #22c55e;
+            --blue: #3b82f6;
+            --purple: #a855f7;
+            --red: #ef4444;
+            --red-bg: rgba(239, 68, 68, 0.2);
+            --font: 'Montserrat', sans-serif;
+            --font-serif: 'Cormorant Garamond', serif;
+            --radius: 14px;
+            --shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Role Badge Styles */
+        .role-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-left: 8px;
+            letter-spacing: 0.5px;
+        }
+        .role-badge--user {
+            background: var(--bg-input);
+            color: var(--text-muted);
+        }
+        .role-badge--admin {
+            background: var(--gold);
+            color: #000;
+        }
+        .role-badge--superadmin {
+            background: var(--purple);
+            color: #fff;
+        }
+        .top-bar__user {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page {
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        .top-bar {
+            width: 100%;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .top-bar__text {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .top-bar__eyebrow {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .top-bar__title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            color: var(--gold);
+        }
+
+        .top-bar__subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .top-bar__actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .btn {
+            font-family: var(--font);
+            border: none;
+            border-radius: 10px;
+            padding: 10px 18px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn--primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 10px 25px rgba(91, 123, 94, 0.3);
+        }
+
+        .btn--primary:hover {
+            background: var(--primary-light);
+        }
+
+        .btn--outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn--outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .btn--danger {
+            background: var(--red-bg, rgba(239, 68, 68, 0.2));
+            color: var(--red, #ef4444);
+        }
+
+        .btn--gold {
+            background: var(--gold);
+            color: #1a1d27;
+            box-shadow: 0 10px 25px rgba(201, 169, 110, 0.35);
+        }
+
+        .btn--gold:hover {
+            background: var(--gold-light);
+        }
+
+        .btn--sm {
+            padding: 6px 12px;
+            font-size: 0.75rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card__value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-heading);
+        }
+
+        .stat-card__label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .tabs {
+            margin-top: 32px;
+            display: flex;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+        }
+
+        .tab {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 14px 20px;
+            color: var(--text-muted);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .tab-panels {
+            margin-top: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .panel {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .panel__header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .panel__title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-heading);
+        }
+
+        .panel__actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-label {
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            color: var(--text);
+            font-size: 0.9rem;
+            font-family: var(--font);
+            transition: border 0.2s ease;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.15);
+            outline: none;
+        }
+
+        .toolbar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        thead th,
+        tbody td {
+            padding: 12px;
+        }
+
+        thead th {
+            text-align: left;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+        }
+
+        tbody tr {
+            border-bottom: 1px solid rgba(46, 51, 72, 0.5);
+        }
+
+        tbody tr:hover {
+            background: var(--bg-card-strong);
+        }
+
+        .link-cell {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-width: 280px;
+        }
+
+        .link-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .copy-btn {
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 4px 10px;
+            color: var(--text);
+            font-size: 0.75rem;
+        }
+
+        .copy-btn.copied {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .badge {
+            display: inline-flex;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .badge--ceremony {
+            background: rgba(59, 130, 246, 0.12);
+            color: var(--blue);
+        }
+
+        .badge--reception {
+            background: rgba(168, 85, 247, 0.12);
+            color: var(--purple);
+        }
+
+        .badge--both {
+            background: rgba(201, 169, 110, 0.15);
+            color: var(--gold);
+        }
+
+        .badge--yes {
+            background: rgba(34, 197, 94, 0.2);
+            color: var(--green);
+        }
+
+        .badge--no {
+            background: rgba(239, 68, 68, 0.18);
+            color: var(--red);
+        }
+
+        .badge--pending {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+        }
+
+        .bulk-actions {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 16px;
+            margin-bottom: 16px;
+            background: rgba(201, 169, 110, 0.08);
+            gap: 12px;
+        }
+
+        .bulk-actions.active {
+            display: flex;
+        }
+
+        .bulk-actions__buttons {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state__icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            opacity: 0.4;
+        }
+
+        .upload-zone {
+            border: 2px dashed var(--border);
+            border-radius: var(--radius);
+            padding: 36px;
+            text-align: center;
+            cursor: pointer;
+            transition: border 0.2s ease, background 0.2s ease;
+        }
+
+        .upload-zone__icon {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .upload-zone:hover,
+        .upload-zone--active {
+            border-color: var(--gold);
+            background: rgba(201, 169, 110, 0.08);
+        }
+
+        .upload-zone__text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .upload-zone__subtext {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 6px;
+            opacity: 0.7;
+        }
+
+        .csv-preview {
+            max-height: 280px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 14px;
+        }
+
+        .panel--preview {
+            display: none;
+        }
+
+        .panel--preview.active {
+            display: block;
+        }
+
+        .line-guide {
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+            z-index: 100;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            width: min(420px, 90%);
+            box-shadow: var(--shadow);
+        }
+
+        .modal__title {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: var(--text-heading);
+        }
+
+        .modal__actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 22px;
+        }
+
+        .toast {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 12px 20px;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 200;
+        }
+
+        .toast.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Settings Form Styles --- */
+        .settings-form {
+            max-width: 100%;
+        }
+
+        .settings-section {
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .settings-section:last-of-type {
+            border-bottom: none;
+        }
+
+        .settings-section__title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .settings-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 20px 0;
+        }
+
+        .settings-hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .settings-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        textarea.form-input {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+            }
+
+            .bulk-actions {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .settings-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page">
+        <header class="top-bar">
+            <div class="top-bar__text">
+                <p class="top-bar__eyebrow">Admin Panel <span id="userRoleBadge" class="role-badge">Loading...</span></p>
+                <h1 class="top-bar__title">Wedding Invitation Control</h1>
+                <p class="top-bar__subtitle">Manage guests, generate links, and monitor RSVP responses</p>
+                <p class="top-bar__user" id="userInfo"></p>
+            </div>
+            <div class="top-bar__actions">
+                <a href="index.html" class="btn btn--outline" target="_blank">👁 View Invitation</a>
+                <button class="btn btn--danger" id="logoutBtn">🚪 Logout</button>
+            </div>
+        </header>
+
+        <main class="container">
+            <section class="stats-grid" aria-label="Guest statistics">
+                <article class="stat-card">
+                    <p class="stat-card__label">Total Guests</p>
+                    <p class="stat-card__value" id="statTotal">0</p>
+                </article>
+                <article class="stat-card">
+                    <p class="stat-card__label">Accepted</p>
+                    <p class="stat-card__value" id="statAccepted">0</p>
+                </article>
+                <article class="stat-card">
+                    <p class="stat-card__label">Pending</p>
+                    <p class="stat-card__value" id="statPending">0</p>
+                </article>
+                <article class="stat-card">
+                    <p class="stat-card__label">Links Generated</p>
+                    <p class="stat-card__value" id="statLinks">0</p>
+                </article>
+            </section>
+
+            <nav class="tabs" role="tablist">
+                <button class="tab active" data-tab="guests" role="tab" aria-controls="tab-guests" aria-selected="true">Guest List</button>
+                <button class="tab" data-tab="import" role="tab" aria-controls="tab-import" aria-selected="false">Import CSV</button>
+                <button class="tab" data-tab="rsvps" role="tab" aria-controls="tab-rsvps" aria-selected="false">RSVP Responses</button>
+                <button class="tab" data-tab="settings" role="tab" aria-controls="tab-settings" aria-selected="false">⚙️ Settings</button>
+            </nav>
+
+            <div class="tab-panels">
+                <section class="tab-panel active" id="tab-guests" role="tabpanel" aria-labelledby="tab-guests">
+                    <div class="panel">
+                        <div class="panel__title">Add New Guest</div>
+                        <form id="addGuestForm" class="form-grid" autocomplete="off">
+                            <div class="form-group">
+                                <label class="form-label" for="newGuestName">Guest Name</label>
+                                <input type="text" id="newGuestName" class="form-input" placeholder="e.g. Budi Santoso" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="newGuestEvent">Invited To</label>
+                                <select id="newGuestEvent" class="form-select">
+                                    <option value="both">Both (Akad + Resepsi)</option>
+                                    <option value="ceremony">Akad Nikah Only</option>
+                                    <option value="reception">Resepsi Only</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">&nbsp;</label>
+                                <button type="submit" class="btn btn--primary" style="width: 100%;">+ Add Guest</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="panel" style="margin-top: 18px;">
+                        <div class="panel__header">
+                            <h2 class="panel__title">All Guests</h2>
+                            <div class="panel__actions">
+                                <button type="button" class="btn btn--outline btn--sm" id="exportCsvBtn">📤 Export CSV</button>
+                                <button type="button" class="btn btn--outline btn--sm" id="copyAllLinksBtn">🔗 Copy Links</button>
+                                <button type="button" class="btn btn--danger btn--sm" id="deleteSelectedBtn">🗑 Delete Selected</button>
+                            </div>
+                        </div>
+
+                        <div class="toolbar">
+                            <input type="text" id="searchInput" class="form-input" placeholder="🔍 Search guests...">
+                            <select id="filterEvent" class="form-select">
+                                <option value="all">All Events</option>
+                                <option value="both">Both</option>
+                                <option value="ceremony">Akad Nikah</option>
+                                <option value="reception">Resepsi</option>
+                            </select>
+                            <select id="filterRsvp" class="form-select">
+                                <option value="all">All Status</option>
+                                <option value="accepted">Accepted</option>
+                                <option value="declined">Declined</option>
+                                <option value="pending">Pending</option>
+                            </select>
+                        </div>
+
+                        <div id="bulkActions" class="bulk-actions">
+                            <span><strong id="selectedCount">0</strong> selected</span>
+                            <div class="bulk-actions__buttons">
+                                <button type="button" class="btn btn--outline btn--sm" data-bulk-event="both">→ Both</button>
+                                <button type="button" class="btn btn--outline btn--sm" data-bulk-event="ceremony">→ Akad</button>
+                                <button type="button" class="btn btn--outline btn--sm" data-bulk-event="reception">→ Resepsi</button>
+                            </div>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th><input type="checkbox" id="selectAll"></th>
+                                        <th>Guest Name</th>
+                                        <th>Event</th>
+                                        <th>RSVP</th>
+                                        <th>Link</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="guestTableBody"></tbody>
+                            </table>
+                            <div class="empty-state" id="emptyState">
+                                <div class="empty-state__icon">📭</div>
+                                <p class="empty-state__text">No guests added yet</p>
+                                <p class="empty-state__subtext">Add guests above or import from CSV</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="tab-panel" id="tab-import" role="tabpanel" aria-labelledby="tab-import">
+                    <div class="panel">
+                        <div class="panel__title">Import Guests from CSV</div>
+                        <div class="panel__actions" style="margin-top: 10px;">
+                            <div class="upload-zone" id="uploadZone">
+                                <div class="upload-zone__icon">📄</div>
+                                <p class="upload-zone__text">Drag & drop a CSV file or click to upload</p>
+                                <p class="upload-zone__subtext">Columns: Name, Event (both/ceremony/reception)</p>
+                                <input type="file" id="csvFileInput" accept=".csv,.txt">
+                            </div>
+                        </div>
+
+                        <div class="panel panel--preview" id="csvPreviewPanel">
+                            <div class="panel__header">
+                                <h3 class="panel__title">Preview (<span id="csvPreviewCount">0</span> guests)</h3>
+                            </div>
+                            <div class="csv-preview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Event</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="csvPreviewBody"></tbody>
+                                </table>
+                            </div>
+                            <div class="panel__actions" style="margin-top: 10px;">
+                                <button type="button" class="btn btn--gold" id="importConfirmBtn">✓ Import All</button>
+                                <button type="button" class="btn btn--outline btn--sm" id="importCancelBtn">Cancel</button>
+                            </div>
+                        </div>
+
+                        <div class="panel" style="margin-top: 24px; border: 1px dashed var(--border);">
+                            <div class="panel__title">CSV Template</div>
+                            <p class="line-guide">
+                                Name,Event<br>
+                                Budi Santoso,both<br>
+                                Ani Wijaya,ceremony<br>
+                                Sari Handayani,reception
+                            </p>
+                            <button type="button" class="btn btn--outline btn--sm" id="downloadTemplateBtn">📥 Download Template</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="tab-panel" id="tab-rsvps" role="tabpanel" aria-labelledby="tab-rsvps">
+                    <div class="panel">
+                        <div class="panel__header">
+                            <h2 class="panel__title">RSVP Responses</h2>
+                            <div class="panel__actions">
+                                <button type="button" class="btn btn--outline btn--sm" id="exportRsvpBtn">📤 Export RSVPs</button>
+                                <button type="button" class="btn btn--danger btn--sm" id="clearRsvpsBtn">🗑 Clear All</button>
+                            </div>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Guest Name</th>
+                                        <th>Attendance</th>
+                                        <th>Events</th>
+                                        <th>Guests</th>
+                                        <th>Message</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rsvpTableBody"></tbody>
+                            </table>
+                            <div class="empty-state" id="rsvpEmptyState">
+                                <div class="empty-state__icon">📬</div>
+                                <p class="empty-state__text">No RSVP responses yet</p>
+                                <p class="empty-state__subtext">Responses will appear here once guests reply</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SETTINGS TAB -->
+                <section class="tab-panel" id="tab-settings" role="tabpanel" aria-labelledby="tab-settings">
+                    <div class="panel">
+                        <div class="panel__header">
+                            <h2 class="panel__title">💒 Wedding Details</h2>
+                            <p class="panel__subtitle">Configure your wedding invitation content</p>
+                        </div>
+
+                        <form id="settingsForm" class="settings-form">
+                            <!-- Couple Section -->
+                            <div class="settings-section">
+                                <h3 class="settings-section__title">👫 Couple Information</h3>
+                                <div class="settings-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Groom's Full Name</label>
+                                        <input type="text" class="form-input" id="settingGroomName" placeholder="e.g. Romeo Montague">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Groom's Short Name</label>
+                                        <input type="text" class="form-input" id="settingGroomShortName" placeholder="e.g. Romeo">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Groom's Father</label>
+                                        <input type="text" class="form-input" id="settingGroomFather" placeholder="e.g. Mr. Lord Montague">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Groom's Mother</label>
+                                        <input type="text" class="form-input" id="settingGroomMother" placeholder="e.g. Mrs. Lady Montague">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Groom's Photo URL</label>
+                                        <input type="url" class="form-input" id="settingGroomPhoto" placeholder="https://...">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Groom's Instagram</label>
+                                        <input type="text" class="form-input" id="settingGroomInstagram" placeholder="@username or #">
+                                    </div>
+                                </div>
+
+                                <div class="settings-divider"></div>
+
+                                <div class="settings-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Bride's Full Name</label>
+                                        <input type="text" class="form-input" id="settingBrideName" placeholder="e.g. Juliet Capulet">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Bride's Short Name</label>
+                                        <input type="text" class="form-input" id="settingBrideShortName" placeholder="e.g. Juliet">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Bride's Father</label>
+                                        <input type="text" class="form-input" id="settingBrideFather" placeholder="e.g. Mr. Lord Capulet">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Bride's Mother</label>
+                                        <input type="text" class="form-input" id="settingBrideMother" placeholder="e.g. Mrs. Lady Capulet">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Bride's Photo URL</label>
+                                        <input type="url" class="form-input" id="settingBridePhoto" placeholder="https://...">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Bride's Instagram</label>
+                                        <input type="text" class="form-input" id="settingBrideInstagram" placeholder="@username or #">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Wedding Section -->
+                            <div class="settings-section">
+                                <h3 class="settings-section__title">📅 Wedding Details</h3>
+                                <div class="settings-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Wedding Title</label>
+                                        <input type="text" class="form-input" id="settingTitle" placeholder="The Wedding of Romeo & Juliet">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Hashtag</label>
+                                        <input type="text" class="form-input" id="settingHashtag" placeholder="#RomeoJulietForever">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Wedding Date</label>
+                                        <input type="date" class="form-input" id="settingDate">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Countdown Target (with time)</label>
+                                        <input type="datetime-local" class="form-input" id="settingCountdown">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Events Section -->
+                            <div class="settings-section">
+                                <h3 class="settings-section__title">⛪ Ceremony / Akad Nikah</h3>
+                                <div class="settings-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Event Title</label>
+                                        <input type="text" class="form-input" id="settingCeremonyTitle" placeholder="Akad Nikah / Holy Matrimony">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Date Display</label>
+                                        <input type="text" class="form-input" id="settingCeremonyDate" placeholder="Monday, 24 August 2026">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Time</label>
+                                        <input type="text" class="form-input" id="settingCeremonyTime" placeholder="10:00 AM — 11:00 AM">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Venue Name</label>
+                                        <input type="text" class="form-input" id="settingCeremonyVenue" placeholder="Gereja St. Maria">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Address</label>
+                                        <input type="text" class="form-input" id="settingCeremonyAddress" placeholder="Jl. Gereja No. 123">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Google Maps URL</label>
+                                        <input type="url" class="form-input" id="settingCeremonyMaps" placeholder="https://maps.google.com/...">
+                                    </div>
+                                </div>
+
+                                <div class="settings-divider"></div>
+
+                                <h3 class="settings-section__title">🎉 Reception</h3>
+                                <div class="settings-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Event Title</label>
+                                        <input type="text" class="form-input" id="settingReceptionTitle" placeholder="Resepsi / Wedding Reception">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Date Display</label>
+                                        <input type="text" class="form-input" id="settingReceptionDate" placeholder="Monday, 24 August 2026">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Time</label>
+                                        <input type="text" class="form-input" id="settingReceptionTime" placeholder="12:00 PM — 03:00 PM">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Venue Name</label>
+                                        <input type="text" class="form-input" id="settingReceptionVenue" placeholder="Ballroom Grand Hyatt">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Address</label>
+                                        <input type="text" class="form-input" id="settingReceptionAddress" placeholder="Jl. Sudirman No. 456">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Google Maps URL</label>
+                                        <input type="url" class="form-input" id="settingReceptionMaps" placeholder="https://maps.google.com/...">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Quote Section -->
+                            <div class="settings-section">
+                                <h3 class="settings-section__title">💬 Opening Quote</h3>
+                                <div class="settings-grid">
+                                    <div class="form-group" style="grid-column: span 2;">
+                                        <label class="form-label">Quote Text</label>
+                                        <textarea class="form-input" id="settingQuoteText" rows="2" placeholder="Love is composed of a single soul inhabiting two bodies."></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Author</label>
+                                        <input type="text" class="form-input" id="settingQuoteAuthor" placeholder="Aristotle">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Music Section -->
+                            <div class="settings-section">
+                                <h3 class="settings-section__title">🎵 Background Music</h3>
+                                <div class="settings-grid">
+                                    <div class="form-group" style="grid-column: span 2;">
+                                        <label class="form-label">Music URL (MP3)</label>
+                                        <input type="url" class="form-input" id="settingMusicUrl" placeholder="https://...">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Song Title</label>
+                                        <input type="text" class="form-input" id="settingMusicTitle" placeholder="Wedding Song">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Admin Credentials -->
+                            <div class="settings-section">
+                                <h3 class="settings-section__title">🔐 Admin Credentials</h3>
+                                <p class="settings-hint">Change the default login credentials for security</p>
+                                <div class="settings-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Username</label>
+                                        <input type="text" class="form-input" id="settingAdminUser" placeholder="admin">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">New Password</label>
+                                        <input type="password" class="form-input" id="settingAdminPass" placeholder="Leave blank to keep current">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="settings-actions">
+                                <button type="button" class="btn btn--outline" id="resetSettingsBtn">🔄 Reset to Defaults</button>
+                                <button type="submit" class="btn btn--gold">💾 Save All Settings</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="editModal">
+        <div class="modal">
+            <div class="modal__title">Edit Guest</div>
+            <div class="form-group">
+                <label class="form-label" for="editGuestName">Guest Name</label>
+                <input type="text" class="form-input" id="editGuestName">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="editGuestEvent">Invited To</label>
+                <select class="form-select" id="editGuestEvent">
+                    <option value="both">Both (Akad + Resepsi)</option>
+                    <option value="ceremony">Akad Nikah Only</option>
+                    <option value="reception">Resepsi Only</option>
+                </select>
+            </div>
+            <div class="modal__actions">
+                <button type="button" class="btn btn--outline" id="editCancelBtn">Cancel</button>
+                <button type="button" class="btn btn--primary" id="editSaveBtn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const app = (() => {
+            const GUESTS_KEY = 'wedding_guests';
+            const RSVPS_KEY = 'wedding_rsvps';
+
+            const state = {
+                csvPreview: [],
+                editingId: null
+            };
+
+            const uploadZone = document.getElementById('uploadZone');
+            const csvFileInput = document.getElementById('csvFileInput');
+
+            const ui = {
+                statTotal: document.getElementById('statTotal'),
+                statAccepted: document.getElementById('statAccepted'),
+                statPending: document.getElementById('statPending'),
+                statLinks: document.getElementById('statLinks'),
+                addForm: document.getElementById('addGuestForm'),
+                newGuestName: document.getElementById('newGuestName'),
+                newGuestEvent: document.getElementById('newGuestEvent'),
+                tableBody: document.getElementById('guestTableBody'),
+                emptyState: document.getElementById('emptyState'),
+                searchInput: document.getElementById('searchInput'),
+                filterEvent: document.getElementById('filterEvent'),
+                filterRsvp: document.getElementById('filterRsvp'),
+                selectAll: document.getElementById('selectAll'),
+                bulkActions: document.getElementById('bulkActions'),
+                selectedCount: document.getElementById('selectedCount'),
+                deleteSelectedBtn: document.getElementById('deleteSelectedBtn'),
+                copyAllLinksBtn: document.getElementById('copyAllLinksBtn'),
+                exportCsvBtn: document.getElementById('exportCsvBtn'),
+                exportRsvpBtn: document.getElementById('exportRsvpBtn'),
+                clearRsvpsBtn: document.getElementById('clearRsvpsBtn'),
+                downloadTemplateBtn: document.getElementById('downloadTemplateBtn'),
+                csvPreviewPanel: document.getElementById('csvPreviewPanel'),
+                csvPreviewBody: document.getElementById('csvPreviewBody'),
+                csvPreviewCount: document.getElementById('csvPreviewCount'),
+                importConfirmBtn: document.getElementById('importConfirmBtn'),
+                importCancelBtn: document.getElementById('importCancelBtn'),
+                uploadZone,
+                csvFileInput,
+                toast: document.getElementById('toast'),
+                editModal: document.getElementById('editModal'),
+                editGuestName: document.getElementById('editGuestName'),
+                editGuestEvent: document.getElementById('editGuestEvent'),
+                editSaveBtn: document.getElementById('editSaveBtn'),
+                editCancelBtn: document.getElementById('editCancelBtn'),
+                tabs: document.querySelectorAll('.tab'),
+                tabPanels: document.querySelectorAll('.tab-panel'),
+                rsvpTableBody: document.getElementById('rsvpTableBody'),
+                rsvpEmptyState: document.getElementById('rsvpEmptyState')
+            };
+
+            const storage = {
+                getGuests() {
+                    return JSON.parse(localStorage.getItem(GUESTS_KEY) || '[]');
+                },
+                saveGuests(guests) {
+                    localStorage.setItem(GUESTS_KEY, JSON.stringify(guests));
+                },
+                getRsvps() {
+                    return JSON.parse(localStorage.getItem(RSVPS_KEY) || '[]');
+                },
+                saveRsvps(rsvps) {
+                    localStorage.setItem(RSVPS_KEY, JSON.stringify(rsvps));
+                }
+            };
+
+            function init() {
+                bindEvents();
+                renderAll();
+            }
+
+            function bindEvents() {
+                ui.addForm.addEventListener('submit', handleAddGuest);
+                ui.searchInput.addEventListener('input', renderGuestTable);
+                ui.filterEvent.addEventListener('change', renderGuestTable);
+                ui.filterRsvp.addEventListener('change', renderGuestTable);
+
+                ui.selectAll.addEventListener('change', handleSelectAllChange);
+
+                ui.bulkActions.addEventListener('click', handleBulkActionClick);
+                ui.deleteSelectedBtn.addEventListener('click', deleteSelected);
+
+                ui.tableBody.addEventListener('click', handleGuestTableClick);
+                ui.tableBody.addEventListener('change', (event) => {
+                    if (event.target.matches('.guest-check')) updateSelectAll();
+                });
+
+                ui.copyAllLinksBtn.addEventListener('click', copyAllLinks);
+                ui.exportCsvBtn.addEventListener('click', exportGuestsCsv);
+                ui.exportRsvpBtn.addEventListener('click', exportRsvpsCsv);
+                ui.clearRsvpsBtn.addEventListener('click', clearRsvps);
+                ui.downloadTemplateBtn.addEventListener('click', downloadTemplate);
+
+                ui.uploadZone.addEventListener('click', () => ui.csvFileInput.click());
+                ui.uploadZone.addEventListener('dragover', (event) => {
+                    event.preventDefault();
+                    ui.uploadZone.classList.add('upload-zone--active');
+                });
+                ui.uploadZone.addEventListener('dragleave', () => {
+                    ui.uploadZone.classList.remove('upload-zone--active');
+                });
+                ui.uploadZone.addEventListener('drop', (event) => {
+                    event.preventDefault();
+                    ui.uploadZone.classList.remove('upload-zone--active');
+                    if (event.dataTransfer.files.length) handleCsvFile(event.dataTransfer.files[0]);
+                });
+
+                ui.csvFileInput.addEventListener('change', (event) => {
+                    if (event.target.files.length) handleCsvFile(event.target.files[0]);
+                });
+
+                ui.importConfirmBtn.addEventListener('click', importCsv);
+                ui.importCancelBtn.addEventListener('click', cancelCsv);
+
+                ui.editSaveBtn.addEventListener('click', saveEdit);
+                ui.editCancelBtn.addEventListener('click', closeModal);
+
+                document.addEventListener('keyup', (event) => {
+                    if (event.key === 'Escape') closeModal();
+                });
+
+                ui.tabs.forEach(tab => {
+                    tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+                });
+            }
+
+            function handleAddGuest(event) {
+                event.preventDefault();
+                const input = ui.newGuestName.value.trim();
+                if (!input) return;
+
+                const names = input.split(/[\n,]+/).map(n => n.trim()).filter(Boolean);
+                if (!names.length) return;
+
+                const guests = storage.getGuests();
+                names.forEach(name => {
+                    guests.push({ id: generateId(), name, event: ui.newGuestEvent.value, createdAt: new Date().toISOString() });
+                });
+
+                storage.saveGuests(guests);
+                ui.newGuestName.value = '';
+                renderAll();
+                showToast(`${names.length} guest(s) added 🎉`);
+            }
+
+            function renderAll() {
+                renderStats();
+                renderGuestTable();
+                renderRsvpTable();
+            }
+
+            function renderStats() {
+                const guests = storage.getGuests();
+                const rsvps = storage.getRsvps();
+
+                const accepted = guests.filter(g => rsvps.some(r => r.name.toLowerCase() === g.name.toLowerCase() && r.attendance === 'yes')).length;
+                const declined = guests.filter(g => rsvps.some(r => r.name.toLowerCase() === g.name.toLowerCase() && r.attendance === 'no')).length;
+
+                ui.statTotal.textContent = guests.length;
+                ui.statAccepted.textContent = accepted;
+                ui.statPending.textContent = Math.max(0, guests.length - accepted - declined);
+                ui.statLinks.textContent = guests.length;
+            }
+
+            function renderGuestTable() {
+                const guests = storage.getGuests();
+                const search = ui.searchInput.value.toLowerCase();
+                const filterEvent = ui.filterEvent.value;
+                const filterRsvp = ui.filterRsvp.value;
+
+                const filtered = guests.filter(guest => {
+                    const matchesSearch = guest.name.toLowerCase().includes(search);
+                    const matchesEvent = filterEvent === 'all' || guest.event === filterEvent;
+                    const matchesRsvp = filterRsvp === 'all' || getGuestRsvpStatus(guest.name) === filterRsvp;
+                    return matchesSearch && matchesEvent && matchesRsvp;
+                });
+
+                if (!filtered.length) {
+                    ui.tableBody.innerHTML = '';
+                    ui.emptyState.style.display = 'block';
+                    ui.selectAll.checked = false;
+                    ui.selectAll.indeterminate = false;
+                    updateBulkActions();
+                    return;
+                }
+
+                ui.emptyState.style.display = 'none';
+
+                ui.tableBody.innerHTML = filtered.map(guest => {
+                    const link = buildInviteLink(guest);
+                    const rsvpStatus = getGuestRsvpStatus(guest.name);
+                    const eventBadge = {
+                        both: '<span class="badge badge--both">Both</span>',
+                        ceremony: '<span class="badge badge--ceremony">Akad</span>',
+                        reception: '<span class="badge badge--reception">Resepsi</span>'
+                    }[guest.event] || '<span class="badge badge--both">Both</span>';
+                    const rsvpBadge = {
+                        accepted: '<span class="badge badge--yes">Accepted</span>',
+                        declined: '<span class="badge badge--no">Declined</span>',
+                        pending: '<span class="badge badge--pending">Pending</span>'
+                    }[rsvpStatus];
+
+                    return `<tr data-id="${guest.id}" data-link="${escapeAttr(link)}">
+                        <td><input type="checkbox" class="guest-check" value="${guest.id}"></td>
+                        <td class="guest-name">${escapeHtml(guest.name)}</td>
+                        <td>${eventBadge}</td>
+                        <td>${rsvpBadge}</td>
+                        <td>
+                            <div class="link-cell">
+                                <span class="link-text">${escapeHtml(link)}</span>
+                                <div style="display:flex; gap:6px;">
+                                    <button type="button" class="copy-btn" data-action="copy-link">📋</button>
+                                    <a href="${escapeAttr(link)}" target="_blank" class="copy-btn" style="border:none;padding:4px 10px;">🔗</a>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                <button type="button" class="btn btn--outline btn--sm" data-action="edit">✏️</button>
+                                <button type="button" class="btn btn--danger btn--sm" data-action="delete">🗑</button>
+                            </div>
+                        </td>
+                    </tr>`;
+                }).join('');
+
+                updateSelectAll();
+            }
+
+            function renderRsvpTable() {
+                const rsvps = storage.getRsvps();
+
+                if (!rsvps.length) {
+                    ui.rsvpTableBody.innerHTML = '';
+                    ui.rsvpEmptyState.style.display = 'block';
+                    return;
+                }
+
+                ui.rsvpEmptyState.style.display = 'none';
+
+                ui.rsvpTableBody.innerHTML = rsvps.map(rsvp => {
+                    const attnBadge = rsvp.attendance === 'yes' ? '<span class="badge badge--yes">Yes</span>' : '<span class="badge badge--no">No</span>';
+                    const events = (rsvp.events || []).map(event => event === 'ceremony' ? 'Akad' : 'Resepsi').join(', ') || '-';
+                    const date = new Date(rsvp.timestamp).toLocaleDateString('id-ID', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                    return `<tr>
+                        <td class="guest-name">${escapeHtml(rsvp.name)}</td>
+                        <td>${attnBadge}</td>
+                        <td>${events}</td>
+                        <td>${rsvp.guests || 1}</td>
+                        <td style="max-width:220px;font-size:0.8rem;color:var(--text-muted);">${escapeHtml(rsvp.message || '-')}</td>
+                        <td style="font-size:0.75rem;color:var(--text-muted);white-space:nowrap">${date}</td>
+                    </tr>`;
+                }).join('');
+            }
+
+            function handleGuestTableClick(event) {
+                const button = event.target.closest('[data-action]');
+                if (!button) return;
+
+                const row = button.closest('tr[data-id]');
+                if (!row) return;
+
+                const id = row.dataset.id;
+
+                if (button.dataset.action === 'copy-link') {
+                    const link = row.dataset.link;
+                    copyLink(link, button);
+                }
+
+                if (button.dataset.action === 'edit') {
+                    openEditor(id);
+                }
+
+                if (button.dataset.action === 'delete') {
+                    deleteGuest(id);
+                }
+            }
+
+            function handleSelectAllChange(event) {
+                const checked = event.target.checked;
+                document.querySelectorAll('.guest-check').forEach(cb => cb.checked = checked);
+                updateSelectAll();
+            }
+
+            function handleBulkActionClick(event) {
+                const button = event.target.closest('[data-bulk-event]');
+                if (!button) return;
+                bulkChangeEvent(button.dataset.bulkEvent);
+            }
+
+            function updateSelectAll() {
+                const all = document.querySelectorAll('.guest-check');
+                const checked = document.querySelectorAll('.guest-check:checked');
+                ui.selectAll.checked = all.length > 0 && all.length === checked.length;
+                ui.selectAll.indeterminate = checked.length > 0 && checked.length < all.length;
+                updateBulkActions();
+            }
+
+            function updateBulkActions() {
+                const checked = document.querySelectorAll('.guest-check:checked').length;
+                ui.bulkActions.classList.toggle('active', checked > 0);
+                ui.selectedCount.textContent = checked;
+            }
+
+            function getSelectedIds() {
+                return Array.from(document.querySelectorAll('.guest-check:checked')).map(cb => cb.value);
+            }
+
+            function bulkChangeEvent(eventValue) {
+                const ids = getSelectedIds();
+                if (!ids.length) return;
+                const guests = storage.getGuests();
+                ids.forEach(id => {
+                    const guest = guests.find(item => item.id === id);
+                    if (guest) guest.event = eventValue;
+                });
+                storage.saveGuests(guests);
+                renderAll();
+                showToast(`${ids.length} guest(s) set to ${eventValue}`);
+            }
+
+            function deleteGuest(id) {
+                if (!confirm('Delete this guest?')) return;
+                const guests = storage.getGuests().filter(guest => guest.id !== id);
+                storage.saveGuests(guests);
+                renderAll();
+                showToast('Guest deleted');
+            }
+
+            function deleteSelected() {
+                const ids = getSelectedIds();
+                if (!ids.length) return;
+                if (!confirm(`Delete ${ids.length} selected guest(s)?`)) return;
+                const guests = storage.getGuests().filter(guest => !ids.includes(guest.id));
+                storage.saveGuests(guests);
+                renderAll();
+                showToast(`${ids.length} guest(s) deleted`);
+            }
+
+            function openEditor(id) {
+                const guest = storage.getGuests().find(item => item.id === id);
+                if (!guest) return;
+                state.editingId = id;
+                ui.editGuestName.value = guest.name;
+                ui.editGuestEvent.value = guest.event;
+                ui.editModal.classList.add('active');
+            }
+
+            function saveEdit() {
+                if (!state.editingId) return;
+                const guests = storage.getGuests();
+                const idx = guests.findIndex(item => item.id === state.editingId);
+                if (idx === -1) return;
+                const value = ui.editGuestName.value.trim();
+                if (!value) return;
+                guests[idx].name = value;
+                guests[idx].event = ui.editGuestEvent.value;
+                storage.saveGuests(guests);
+                closeModal();
+                renderAll();
+                showToast('Guest updated ✏️');
+            }
+
+            function closeModal() {
+                ui.editModal.classList.remove('active');
+                state.editingId = null;
+            }
+
+            function handleCsvFile(file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const text = event.target.result;
+                    state.csvPreview = parseCsv(text);
+                    showCsvPreview();
+                };
+                reader.readAsText(file);
+            }
+
+            function parseCsv(text) {
+                const lines = text.split(/\r?\n/).filter(line => line.trim());
+                const results = [];
+                const header = lines[0]?.toLowerCase() || '';
+                const startIndex = header.includes('name') ? 1 : 0;
+
+                for (let i = startIndex; i < lines.length; i++) {
+                    const columns = lines[i].split(/[;,\t]/).map(cell => cell.trim().replace(/^"|"$/g, ''));
+                    const name = columns[0];
+                    let event = (columns[1] || 'both').toLowerCase();
+                    if (['akad', 'ceremony', 'nikah'].includes(event)) event = 'ceremony';
+                    else if (['resepsi', 'reception', 'party'].includes(event)) event = 'reception';
+                    else event = 'both';
+                    if (name) results.push({ name, event });
+                }
+
+                return results;
+            }
+
+            function showCsvPreview() {
+                ui.csvPreviewBody.innerHTML = state.csvPreview.map(item => {
+                    const badge = {
+                        both: '<span class="badge badge--both">Both</span>',
+                        ceremony: '<span class="badge badge--ceremony">Akad</span>',
+                        reception: '<span class="badge badge--reception">Resepsi</span>'
+                    }[item.event];
+                    return `<tr><td>${escapeHtml(item.name)}</td><td>${badge}</td></tr>`;
+                }).join('');
+
+                ui.csvPreviewCount.textContent = state.csvPreview.length;
+                ui.csvPreviewPanel.classList.add('active');
+            }
+
+            function importCsv() {
+                if (!state.csvPreview.length) return;
+                const guests = storage.getGuests();
+                state.csvPreview.forEach(item => {
+                    guests.push({ id: generateId(), name: item.name, event: item.event, createdAt: new Date().toISOString() });
+                });
+                storage.saveGuests(guests);
+                ui.csvPreviewPanel.classList.remove('active');
+                ui.csvFileInput.value = '';
+                state.csvPreview = [];
+                switchTab('guests');
+                renderAll();
+                showToast(`${guests.length} guests imported 📥`);
+            }
+
+            function cancelCsv() {
+                state.csvPreview = [];
+                ui.csvPreviewPanel.classList.remove('active');
+                ui.csvFileInput.value = '';
+            }
+
+            function exportGuestsCsv() {
+                const guests = storage.getGuests();
+                if (!guests.length) return showToast('No guests to export');
+                let csv = 'Name,Event,Link,Status\n';
+                guests.forEach(guest => {
+                    const link = buildInviteLink(guest);
+                    const status = getGuestRsvpStatus(guest.name);
+                    csv += `"${guest.name}","${guest.event}","${link}","${status}"\n`;
+                });
+                downloadFile('guest_list.csv', csv, 'text/csv');
+                showToast('Guest list exported 📤');
+            }
+
+            function exportRsvpsCsv() {
+                const rsvps = storage.getRsvps();
+                if (!rsvps.length) return showToast('No RSVPs to export');
+                let csv = 'Name,Attendance,Events,Guests,Message,Date\n';
+                rsvps.forEach(rsvp => {
+                    const events = (rsvp.events || []).join(';');
+                    const date = new Date(rsvp.timestamp).toLocaleDateString('id-ID');
+                    csv += `"${rsvp.name}","${rsvp.attendance}","${events}","${rsvp.guests || 1}","${(rsvp.message || '').replace(/"/g, '""')}","${date}"\n`;
+                });
+                downloadFile('rsvp_responses.csv', csv, 'text/csv');
+                showToast('RSVPs exported 📤');
+            }
+
+            function clearRsvps() {
+                if (!confirm('Clear all RSVPs? This cannot be undone.')) return;
+                storage.saveRsvps([]);
+                renderAll();
+                showToast('RSVP responses cleared');
+            }
+
+            function downloadTemplate() {
+                const template = 'Name,Event\nBudi Santoso,both\nAni Wijaya,ceremony\nSari Handayani,reception\n';
+                downloadFile('guest_template.csv', template, 'text/csv');
+                showToast('Template downloaded 📥');
+            }
+
+            function copyAllLinks() {
+                const guests = storage.getGuests();
+                if (!guests.length) return showToast('No guests to copy links');
+                const links = guests.map(guest => `${guest.name}: ${buildInviteLink(guest)}`).join('\n');
+                navigator.clipboard.writeText(links).then(() => showToast(`${guests.length} links copied 📋`));
+            }
+
+            function copyLink(link, button) {
+                navigator.clipboard.writeText(link).then(() => {
+                    button.classList.add('copied');
+                    const previous = button.textContent;
+                    button.textContent = '✓';
+                    setTimeout(() => {
+                        button.classList.remove('copied');
+                        button.textContent = previous;
+                    }, 1500);
+                });
+            }
+
+            function switchTab(tabName) {
+                ui.tabs.forEach(tab => {
+                    const isActive = tab.dataset.tab === tabName;
+                    tab.classList.toggle('active', isActive);
+                    tab.setAttribute('aria-selected', isActive);
+                });
+                ui.tabPanels.forEach(panel => panel.classList.toggle('active', panel.id === `tab-${tabName}`));
+            }
+
+            function showToast(message) {
+                ui.toast.textContent = message;
+                ui.toast.classList.add('visible');
+                clearTimeout(state.toastTimeout);
+                state.toastTimeout = setTimeout(() => ui.toast.classList.remove('visible'), 3200);
+            }
+
+            function getGuestRsvpStatus(name) {
+                const rsvps = storage.getRsvps();
+                const match = rsvps.find(rsvp => rsvp.name.toLowerCase() === name.toLowerCase());
+                if (!match) return 'pending';
+                return match.attendance === 'yes' ? 'accepted' : 'declined';
+            }
+
+            function buildInviteLink(guest) {
+                const base = window.location.origin + window.location.pathname.replace('admin.html', 'index.html');
+                const code = encodeData(guest.name, guest.event);
+                return `${base}?code=${code}`;
+            }
+
+            function encodeData(name, event) {
+                const data = `${name}|${event}`;
+                return 'INV-' + btoa(unescape(encodeURIComponent(data)));
+            }
+
+            function generateId() {
+                return 'g_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+            }
+
+            function downloadFile(filename, content, type) {
+                const blob = new Blob([content], { type });
+                const url = URL.createObjectURL(blob);
+                const anchor = document.createElement('a');
+                anchor.href = url;
+                anchor.download = filename;
+                anchor.click();
+                URL.revokeObjectURL(url);
+            }
+
+            function escapeHtml(value) {
+                const div = document.createElement('div');
+                div.textContent = value || '';
+                return div.innerHTML;
+            }
+
+            function escapeAttr(value) {
+                return (value || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+            }
+
+            init();
+        })();
+
+        // ============================================================
+        // SETTINGS MANAGEMENT
+        // ============================================================
+        const SettingsManager = {
+            SETTINGS_KEY: 'wedding_settings',
+
+            defaults: {
+                groom: {
+                    name: 'Romeo Montague',
+                    shortName: 'Romeo',
+                    parents: { father: 'Mr. Lord Montague', mother: 'Mrs. Lady Montague' },
+                    photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop&crop=face',
+                    instagram: '#'
+                },
+                bride: {
+                    name: 'Juliet Capulet',
+                    shortName: 'Juliet',
+                    parents: { father: 'Mr. Lord Capulet', mother: 'Mrs. Lady Capulet' },
+                    photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=500&fit=crop&crop=face',
+                    instagram: '#'
+                },
+                wedding: {
+                    title: 'The Wedding of Romeo & Juliet',
+                    hashtag: '#RomeoJulietForever',
+                    date: '2026-08-24',
+                    countdownTarget: '2026-08-24T10:00:00'
+                },
+                events: {
+                    ceremony: {
+                        title: 'Akad Nikah / Holy Matrimony',
+                        date: 'Monday, 24 August 2026',
+                        time: '10:00 AM — 11:00 AM',
+                        venue: 'Gereja St. Maria',
+                        address: 'Jl. Gereja No. 123, Jakarta Pusat',
+                        mapsUrl: 'https://maps.google.com/?q=St.+Mary\'s+Cathedral+Verona'
+                    },
+                    reception: {
+                        title: 'Resepsi / Wedding Reception',
+                        date: 'Monday, 24 August 2026',
+                        time: '12:00 PM — 03:00 PM',
+                        venue: 'Ballroom Grand Hyatt',
+                        address: 'Jl. Sudirman No. 456, Jakarta Selatan',
+                        mapsUrl: 'https://maps.google.com/?q=Grand+Palazzo+Verona'
+                    }
+                },
+                quote: {
+                    text: 'Love is composed of a single soul inhabiting two bodies.',
+                    author: 'Aristotle'
+                },
+                music: {
+                    url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+                    title: 'Wedding Song'
+                },
+                admin: {
+                    username: 'admin',
+                    password: 'admin123'
+                }
+            },
+
+            get() {
+                try {
+                    const stored = localStorage.getItem(this.SETTINGS_KEY);
+                    if (stored) {
+                        return { ...this.defaults, ...JSON.parse(stored) };
+                    }
+                } catch (e) {
+                    console.warn('Error loading settings:', e);
+                }
+                return { ...this.defaults };
+            },
+
+            save(settings) {
+                try {
+                    localStorage.setItem(this.SETTINGS_KEY, JSON.stringify(settings));
+                    return true;
+                } catch (e) {
+                    console.error('Error saving settings:', e);
+                    return false;
+                }
+            },
+
+            init() {
+                if (!localStorage.getItem(this.SETTINGS_KEY)) {
+                    this.save(this.defaults);
+                }
+                return this.get();
+            },
+
+            reset() {
+                this.save(this.defaults);
+                return this.defaults;
+            }
+        };
+
+        // Initialize settings
+        SettingsManager.init();
+
+        // Auth check - verify Supabase authentication AND admin role
+        (async function checkAuth() {
+            // First check Supabase session
+            const session = sessionStorage.getItem('wedding_saas_session');
+            if (!session) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Check user role from Supabase
+            try {
+                const { isAdmin } = await import('./js/supabase.js');
+                const adminStatus = await isAdmin();
+                
+                if (!adminStatus) {
+                    alert('Access denied. Admin role required.');
+                    window.location.href = 'login.html';
+                    return;
+                }
+                
+                // Mark as authenticated
+                sessionStorage.setItem('wedding_admin_auth', 'authenticated');
+            } catch (error) {
+                console.error('Role check failed:', error);
+                // Fallback: allow access if session exists (for backwards compatibility)
+                sessionStorage.setItem('wedding_admin_auth', 'authenticated');
+            }
+        })();
+
+        // Display user info and role
+        (async function displayUserInfo() {
+            try {
+                const { getCurrentUser, getUserRole } = await import('./js/supabase.js');
+                const user = await getCurrentUser();
+                const role = await getUserRole();
+                
+                if (user) {
+                    // Display user email
+                    const userInfoEl = document.getElementById('userInfo');
+                    userInfoEl.textContent = user.email;
+                    
+                    // Display role badge
+                    const roleBadge = document.getElementById('userRoleBadge');
+                    roleBadge.textContent = role;
+                    roleBadge.className = 'role-badge role-badge--' + role;
+                }
+            } catch (error) {
+                console.warn('Could not display user info:', error);
+            }
+        })();
+
+        // Logout handler
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            try {
+                const { signOut } = await import('./js/supabase.js');
+                await signOut();
+            } catch (e) {
+                // Fallback logout
+                sessionStorage.removeItem('wedding_admin_auth');
+                sessionStorage.removeItem('wedding_saas_session');
+                sessionStorage.removeItem('wedding_saas_user');
+                sessionStorage.removeItem('wedding_saas_role');
+                window.location.href = 'login.html';
+            }
+        });
+
+        // Settings form handling
+        const settingsForm = document.getElementById('settingsForm');
+        const resetSettingsBtn = document.getElementById('resetSettingsBtn');
+
+        // Load settings into form
+        function loadSettingsToForm() {
+            const settings = SettingsManager.get();
+
+            // Groom
+            document.getElementById('settingGroomName').value = settings.groom?.name || '';
+            document.getElementById('settingGroomShortName').value = settings.groom?.shortName || '';
+            document.getElementById('settingGroomFather').value = settings.groom?.parents?.father || '';
+            document.getElementById('settingGroomMother').value = settings.groom?.parents?.mother || '';
+            document.getElementById('settingGroomPhoto').value = settings.groom?.photo || '';
+            document.getElementById('settingGroomInstagram').value = settings.groom?.instagram || '';
+
+            // Bride
+            document.getElementById('settingBrideName').value = settings.bride?.name || '';
+            document.getElementById('settingBrideShortName').value = settings.bride?.shortName || '';
+            document.getElementById('settingBrideFather').value = settings.bride?.parents?.father || '';
+            document.getElementById('settingBrideMother').value = settings.bride?.parents?.mother || '';
+            document.getElementById('settingBridePhoto').value = settings.bride?.photo || '';
+            document.getElementById('settingBrideInstagram').value = settings.bride?.instagram || '';
+
+            // Wedding
+            document.getElementById('settingTitle').value = settings.wedding?.title || '';
+            document.getElementById('settingHashtag').value = settings.wedding?.hashtag || '';
+            document.getElementById('settingDate').value = settings.wedding?.date || '';
+            document.getElementById('settingCountdown').value = settings.wedding?.countdownTarget || '';
+
+            // Ceremony
+            document.getElementById('settingCeremonyTitle').value = settings.events?.ceremony?.title || '';
+            document.getElementById('settingCeremonyDate').value = settings.events?.ceremony?.date || '';
+            document.getElementById('settingCeremonyTime').value = settings.events?.ceremony?.time || '';
+            document.getElementById('settingCeremonyVenue').value = settings.events?.ceremony?.venue || '';
+            document.getElementById('settingCeremonyAddress').value = settings.events?.ceremony?.address || '';
+            document.getElementById('settingCeremonyMaps').value = settings.events?.ceremony?.mapsUrl || '';
+
+            // Reception
+            document.getElementById('settingReceptionTitle').value = settings.events?.reception?.title || '';
+            document.getElementById('settingReceptionDate').value = settings.events?.reception?.date || '';
+            document.getElementById('settingReceptionTime').value = settings.events?.reception?.time || '';
+            document.getElementById('settingReceptionVenue').value = settings.events?.reception?.venue || '';
+            document.getElementById('settingReceptionAddress').value = settings.events?.reception?.address || '';
+            document.getElementById('settingReceptionMaps').value = settings.events?.reception?.mapsUrl || '';
+
+            // Quote
+            document.getElementById('settingQuoteText').value = settings.quote?.text || '';
+            document.getElementById('settingQuoteAuthor').value = settings.quote?.author || '';
+
+            // Music
+            document.getElementById('settingMusicUrl').value = settings.music?.url || '';
+            document.getElementById('settingMusicTitle').value = settings.music?.title || '';
+
+            // Admin
+            document.getElementById('settingAdminUser').value = settings.admin?.username || '';
+            document.getElementById('settingAdminPass').value = '';
+        }
+
+        // Save settings from form
+        function saveSettingsFromForm() {
+            const currentSettings = SettingsManager.get();
+
+            const newSettings = {
+                groom: {
+                    name: document.getElementById('settingGroomName').value.trim(),
+                    shortName: document.getElementById('settingGroomShortName').value.trim(),
+                    parents: {
+                        father: document.getElementById('settingGroomFather').value.trim(),
+                        mother: document.getElementById('settingGroomMother').value.trim()
+                    },
+                    photo: document.getElementById('settingGroomPhoto').value.trim(),
+                    instagram: document.getElementById('settingGroomInstagram').value.trim() || '#'
+                },
+                bride: {
+                    name: document.getElementById('settingBrideName').value.trim(),
+                    shortName: document.getElementById('settingBrideShortName').value.trim(),
+                    parents: {
+                        father: document.getElementById('settingBrideFather').value.trim(),
+                        mother: document.getElementById('settingBrideMother').value.trim()
+                    },
+                    photo: document.getElementById('settingBridePhoto').value.trim(),
+                    instagram: document.getElementById('settingBrideInstagram').value.trim() || '#'
+                },
+                wedding: {
+                    title: document.getElementById('settingTitle').value.trim(),
+                    hashtag: document.getElementById('settingHashtag').value.trim(),
+                    date: document.getElementById('settingDate').value,
+                    countdownTarget: document.getElementById('settingCountdown').value
+                },
+                events: {
+                    ceremony: {
+                        title: document.getElementById('settingCeremonyTitle').value.trim(),
+                        date: document.getElementById('settingCeremonyDate').value.trim(),
+                        time: document.getElementById('settingCeremonyTime').value.trim(),
+                        venue: document.getElementById('settingCeremonyVenue').value.trim(),
+                        address: document.getElementById('settingCeremonyAddress').value.trim(),
+                        mapsUrl: document.getElementById('settingCeremonyMaps').value.trim()
+                    },
+                    reception: {
+                        title: document.getElementById('settingReceptionTitle').value.trim(),
+                        date: document.getElementById('settingReceptionDate').value.trim(),
+                        time: document.getElementById('settingReceptionTime').value.trim(),
+                        venue: document.getElementById('settingReceptionVenue').value.trim(),
+                        address: document.getElementById('settingReceptionAddress').value.trim(),
+                        mapsUrl: document.getElementById('settingReceptionMaps').value.trim()
+                    }
+                },
+                quote: {
+                    text: document.getElementById('settingQuoteText').value.trim(),
+                    author: document.getElementById('settingQuoteAuthor').value.trim()
+                },
+                music: {
+                    url: document.getElementById('settingMusicUrl').value.trim(),
+                    title: document.getElementById('settingMusicTitle').value.trim()
+                },
+                admin: {
+                    username: document.getElementById('settingAdminUser').value.trim() || currentSettings.admin.username,
+                    password: document.getElementById('settingAdminPass').value || currentSettings.admin.password
+                }
+            };
+
+            // Save to localStorage
+            if (SettingsManager.save(newSettings)) {
+                // Also update credentials in login storage
+                localStorage.setItem('wedding_admin_credentials', JSON.stringify(newSettings.admin));
+                
+                showToast('Settings saved successfully! ✨');
+            } else {
+                showToast('Error saving settings ❌');
+            }
+        }
+
+        // Toast function for settings
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('visible');
+            setTimeout(() => toast.classList.remove('visible'), 3200);
+        }
+
+        // Event listeners
+        settingsForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            saveSettingsFromForm();
+        });
+
+        resetSettingsBtn.addEventListener('click', () => {
+            if (confirm('Reset all settings to defaults? This cannot be undone.')) {
+                SettingsManager.reset();
+                loadSettingsToForm();
+                showToast('Settings reset to defaults 🔄');
+            }
+        });
+
+        // Load settings when switching to settings tab
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                if (tab.dataset.tab === 'settings') {
+                    loadSettingsToForm();
+                }
+            });
+        });
+
+        // Initial load
+        loadSettingsToForm();
+    </script>
+</body>
+
+</html>
